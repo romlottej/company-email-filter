@@ -1,0 +1,3 @@
+__pycache__/
+.pytest_cache/
+data/first_names_hu_full.txt

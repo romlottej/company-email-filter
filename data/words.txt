@@ -1,0 +1,33 @@
+# Words that mark an address as belonging to a company or a job, not a person. English and Hungarian.
+[role]
+about accounts accounting admin administration advertising bar billing booking bookings box careers center central centre
+client clients club compliance contact contacts customer customercare customers customerservice delivery desk dispatch
+education email enquiries enquiry events export finance frontdesk general hello help helpdesk hotel hr import info
+information inquiries inquiry international invoice invoices it jobs kitchen legal logistics mail mailbox main management
+marketing media membership office online operations order orders parts payments payroll post press privacy procurement
+production public purchasing quality reception recruitment registration rentals reservation reservations restaurant returns
+sales school secretary security service services shipping shop staff store studio supply support tech technical team tickets
+tours trade training travel warehouse web webshop website wholesale workshop dpo gdpr
+allas beszerzes bolt ertekesites etterem foglalas gyartas hirdetes iroda jegy kapcsolat konyha konyveles kozpont level
+marketing megrendeles munkaugy palyazat panzio penzugy posta raktar recepcio rendeles rendezveny rendelo sajto szallas
+szallitas szamlazas szerviz szolgaltatas titkarsag ugyfel ugyfelszolgalat uzlet vevoszolgalat
+[business]
+agency apartment apartments architects auto bakery bank barber beauty bike bikes books brewery build builders building cafe
+camping car cars cleaning clinic coffee company construction consulting corp dental design digital electric electrical
+engineering farm farms fitness florist flowers foods foundation furniture garage garden gardens gmbh group guesthouse gym
+hair health heating holding homes hostel house inc industries insurance interiors jewellery joinery kitchens lab labs
+landscaping laundry limited llc lounge ltd market massage mechanics motors museum nails nursery optics painting partners
+pharmacy photo photography pizza plumbing print printing property pub realty repair repairs roofing salon security
+software solar solutions spa sport sports systems taxi tech textiles tiles tools toys transport university vet vets
+wine winery wines wood works yoga
+alapitvany apartman autosiskola bisztro borhaz boraszat bt butor csarda cukraszda egyesulet epito etkezde fagyi fodraszat
+fogaszat foto galeria garazs gumi gyogyszertar haz iskola kavezo kemping kert klinika klub kft kocsma kozmetika kuria
+masszazs muhely nyomda optika ovoda patika pekseg pince presszo szalloda szallo szalon taxi tanya tetofedo udvar utazas
+vendeghaz vendeglo villa virag viragbolt zrt
+[region]
+at au bp ca ch cz de dk en es eu fr gb hr hu ie int it nl no pl pt ro se si sk uk us usa london budapest
+[free]
+aol.com chello.hu citromail.hu digikabel.hu fastmail.com freemail.hu gmail.com gmx.com gmx.de gmx.net googlemail.com
+hotmail.com hotmail.co.uk hushmail.com icloud.com indamail.hu invitel.hu live.com live.co.uk mac.com mail.com me.com msn.com
+outlook.com outlook.hu pm.me proton.me protonmail.com t-online.hu tutanota.com upcmail.hu vipmail.hu web.de yahoo.com
+yahoo.co.uk yandex.com zoho.com

@@ -1,0 +1,16 @@
+# Common Hungarian first names and surnames, written by hand, without accents.
+# fetch_hungarian_names.py adds the full official list of first names.
+[first]
+adam agnes akos aladar alexandra andras andrea aniko anna antal anita arpad attila balazs balint barbara bela bence
+benedek beata bernadett boglarka botond brigitta csaba csilla daniel david denes dora dorottya edina edit emese eniko
+erika erno erzsebet eszter eva ferenc gabor gabriella gergely gergo geza gizella gyorgy gyongyi gyula hajnalka henrietta
+ibolya ildiko ilona imre istvan ivett janos jeno jolan jozsef judit julia kalman karoly katalin kinga klara kornel krisztian
+krisztina lajos laszlo levente lilla livia lorand lorant magdolna mariann marta marton maria mate matyas melinda mihaly
+miklos monika nandor nikolett noemi norbert nora orsolya otto pal peter piroska reka renata richard robert roland rozalia
+sandor sara szabolcs szilard szilvia tamas terez tibor timea tunde valeria veronika viktor viktoria vilmos vivien zita
+zoltan zsigmond zsofia zsolt zsuzsanna zsuzsa zsuzsi kati gabi laci pisti feri jancsi
+[surname]
+nagy kovacs toth szabo horvath varga kiss molnar nemeth farkas balogh papp takacs juhasz lakatos meszaros olah simon racz
+fekete szilagyi torok feher gal kis szucs kocsis orsos pinter fodor szalai sipos magyar lukacs gulyas biro balazs kiraly
+katona laszlo bogdan jakab sandor boros kelemen antal somogyi fazekas hegedus veres vincze balint halasz pap szeke soos
+barta bodnar illes szekely hajdu deak bognar vass orban hegedus hajdu
