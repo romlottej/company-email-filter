@@ -48,7 +48,11 @@ This is a filter, not legal advice, and using it does not make a project GDPR co
 
 ## Using it
 
-Python 3.10 or newer, no other packages. The input is one address per line, or a CSV file with an `email` column and, if you have it, a `business` column. The business name makes the result better.
+Python 3.10 or newer, no other packages. The input is one address per line, or a CSV file with an `email` column and, if you have it, a `business` column. The business name makes the result better. Commas, semicolons (what Excel writes in much of Europe) and tabs all work.
+
+Other columns are left out, because a "contact person" column would bring back the personal data you just filtered. Name the ones you want:
+
+    python3 company_email_filter.py list.csv --columns phone,city > kept.csv
 
 From Python:
 

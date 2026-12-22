@@ -3,11 +3,15 @@
 
     python3 company_email_filter.py list.csv > kept.csv
 
+    python3 company_email_filter.py list.csv --columns phone,city > kept.csv
+
 The input is one address per line, or a CSV file with an "email" column and, if you have it, a "business" column.
+Commas, semicolons and tabs all work. Other columns are left out unless you name them with --columns.
 Dropped addresses are counted by reason and never written anywhere.
 """
 import argparse
 import csv
+import io
 import re
 import sys
 import unicodedata
@@ -120,33 +124,73 @@ def check(email: str, business: str = "", free_domains: frozenset = FREE) -> Res
     return Result(False, "unclear")
 
 
+COLUMNS = {"email": "email", "emailcim": "email", "emailaddress": "email",
+           "business": "business", "company": "business", "ceg": "business", "cegnev": "business"}
+
+
+def decode(data: bytes) -> str:
+    """Excel saves "CSV" in the Windows alphabet of Central Europe on a Hungarian computer, and "CSV UTF-8" as UTF-8."""
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("cp1250", errors="replace")
+
+
+def column(name: str) -> str:
+    """"email" or "business" for a heading that means one of them, else ""."""
+    return COLUMNS.get(re.sub(r"[^a-z]", "", plain(name)), "")
+
+
+def find_delimiter(text: str) -> str:
+    """What separates the columns, or "" for a plain list of addresses."""
+    first = text.lstrip().partition("\n")[0]
+    return next((d for d in ",;\t" if "email" in map(column, next(csv.reader([first], delimiter=d), []))), "")
+
+
 def rows(file):
-    lines = [line for line in file.read().splitlines() if line.strip()]
-    if lines and "email" in [c.strip().lower() for c in next(csv.reader([lines[0]]))]:
-        for row in csv.DictReader(lines):
-            row = {(k or "").strip().lower(): v or "" for k, v in row.items() if isinstance(v, str) or v is None}
-            yield row["email"], row.get("business", "")
-    else:
-        for line in lines:
-            yield line, ""
+    """Yields (email, business, the whole row)."""
+    text = file.read().lstrip()
+    delimiter = find_delimiter(text)
+    if not delimiter:
+        for line in filter(str.strip, text.splitlines()):
+            yield line, "", {}
+        return
+    table = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
+    header = [c.strip().lower() for c in next(table)]
+    meaning = [column(c) for c in header]
+    for cells in table:
+        if any(c.strip() for c in cells):
+            cells += [""] * (len(header) - len(cells))
+            business = cells[meaning.index("business")] if "business" in meaning else ""
+            yield cells[meaning.index("email")], business, dict(zip(header, cells))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("file", nargs="?", type=argparse.FileType("r", encoding="utf-8-sig"), default=sys.stdin)
+    ap.add_argument("file", nargs="?", type=argparse.FileType("rb"), default=sys.stdin.buffer)
+    ap.add_argument("--columns", default="", help="other columns to keep, separated by commas. They are copied without a check")
     args = ap.parse_args()
-    out, dropped, kept = csv.writer(sys.stdout, lineterminator="\n"), Counter(), 0
-    out.writerow(["email", "business", "reason"])
-    for email, business in rows(args.file):
+    extra = [c.strip().lower() for c in args.columns.split(",") if c.strip()]
+    text = decode(args.file.read())
+    table = list(rows(io.StringIO(text)))
+    known = list(table[0][2]) if table else []
+    if unknown := [c for c in extra if table and c not in known]:
+        ap.error(f"no such column: {', '.join(unknown)}")
+    out, dropped, kept = csv.writer(sys.stdout, delimiter=find_delimiter(text) or ",", lineterminator="\n"), Counter(), 0
+    out.writerow(["email", "business", *extra, "reason"])
+    for email, business, row in table:
         result = check(email, business)
         if result.keep:
             kept += 1
-            out.writerow([email.strip(), business, result.reason])
+            out.writerow([email.strip(), business, *(row[c] for c in extra), result.reason])
         else:
             dropped[result.reason] += 1
     print(f"kept {kept}, dropped {sum(dropped.values())}", file=sys.stderr)
     for reason, n in dropped.most_common():
         print(f"  {n:>6}  {reason}", file=sys.stderr)
+    left_out = [c for c in known if c and c not in extra and not column(c)]
+    if left_out:
+        print(f"columns left out: {', '.join(left_out)} (--columns keeps them)", file=sys.stderr)
 
 
 if __name__ == "__main__":

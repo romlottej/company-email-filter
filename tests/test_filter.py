@@ -59,8 +59,28 @@ def test_personal_and_unclear_addresses_go(email, business):
 
 
 def test_reads_plain_lists_and_csv():
-    assert list(rows(io.StringIO("a@b.example\n\nc@d.example\n"))) == [("a@b.example", ""), ("c@d.example", "")]
-    assert list(rows(io.StringIO("Business,Email\nNorthgate,info@n.example\n"))) == [("info@n.example", "Northgate")]
+    read = lambda text: [r[:2] for r in rows(io.StringIO(text))]
+    assert read("a@b.example\n\nc@d.example\n") == [("a@b.example", ""), ("c@d.example", "")]
+    assert read("Business,Email\nNorthgate,info@n.example\n") == [("info@n.example", "Northgate")]
+    assert read("Cégnév;E-mail cím\nSarok, Bolt;info@n.example\n") == [("info@n.example", "Sarok, Bolt")]
+    assert read("email\tbusiness\ninfo@n.example\tNorthgate\n") == [("info@n.example", "Northgate")]
+    assert read('email,business\ninfo@n.example,"North\ngate"\nshort@n.example\n') == [("info@n.example", "North\ngate"), ("short@n.example", "")]
+
+
+def run(data, *args):
+    return subprocess.run([sys.executable, Path(__file__).parents[1] / "company_email_filter.py", *args], input=data, capture_output=True)
+
+
+def test_a_file_from_hungarian_excel():
+    p = run("Cég;Email;Telefon;Kapcsolattartó\r\nŐrségi Pékség;info@pekseg.example;+36 1 234;Kiss Anna\r\n".encode("cp1250"), "--columns", "telefon")
+    assert p.stdout.decode().splitlines()[0] == "email;business;telefon;reason"
+    assert p.stdout.decode().splitlines()[1].startswith("info@pekseg.example;Őrségi Pékség;+36 1 234;")
+    assert "left out: kapcsolattartó" in p.stderr.decode() and b"Anna" not in p.stdout + p.stderr
+
+
+def test_unknown_column_is_an_error():
+    p = run(b"email,phone\ninfo@n.example,1\n", "--columns", "city")
+    assert p.returncode == 2 and not p.stdout
 
 
 def test_dropped_addresses_never_appear_in_the_output():
